@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSN | The House of Namdhari - Strategic Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0f0f;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20vw;
+            color: rgba(255, 255, 255, 0.03);
+            z-index: -1;
+            font-family: 'Playfair Display', serif;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .luxury-gradient {
+            background: linear-gradient(180deg, rgba(15,15,15,0) 0%, rgba(15,15,15,0.8) 100%);
+        }
+        .phase-card:hover .phase-number {
+            color: #d4af37;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Tab Styles */
+        .tab-btn {
+            position: relative;
+            padding-bottom: 1rem;
+            transition: all 0.3s ease;
+            color: #666;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        .tab-btn.active {
+            color: #fff;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #d4af37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ig-post {
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .ig-post::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .ig-post:hover::before {
+            opacity: 1;
+        }
+        .ig-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .ig-post:hover .ig-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Watermark Effect (Gucci Inspired) -->
+    <div class="watermark select-none">TSN</div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference bg-black/20 backdrop-blur-sm border-b border-white/5">
+        <div class="text-2xl font-bold tracking-[0.2em] serif">TSN</div>
+        <div class="hidden md:flex space-x-12 text-xs tracking-[0.3em] uppercase">
+            <a href="#manifesto" class="nav-link">Manifesto</a>
+            <a href="#roadmap" class="nav-link">Execution</a>
+            <a href="#architecture" class="nav-link">Architecture</a>
+            <a href="#contact" class="nav-link">Concierge</a>
+        </div>
+        <div class="text-xs tracking-widest border border-white/20 px-4 py-2 hover:bg-white hover:text-black transition-all cursor-pointer">
+            ENQUIRE
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover grayscale opacity-60">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-tailor-working-with-fabric-and-sewing-machine-34444-large.mp4" type="video/mp4">
+        </video>
+        
+        <div class="relative z-20 text-center px-4">
+            <p class="text-sm tracking-[0.5em] uppercase mb-6 text-gray-400">Established 1953</p>
+            <h1 class="text-6xl md:text-8xl mb-8 leading-tight">The House of <br><span class="italic">Namdhari</span></h1>
+            <div class="w-px h-24 bg-white/30 mx-auto mt-12"></div>
+        </div>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section id="manifesto" class="py-32 px-8 md:px-24 bg-[#0a0a0a]">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-xs tracking-[0.4em] uppercase text-gray-500 mb-12">The TSN Manifesto</h2>
+            <p class="serif text-3xl md:text-5xl leading-relaxed italic mb-12">
+                "We do not follow fashion. We protect culture. Every stitch carries memory. Every garment carries meaning. We exist not to sell more, but to stand longer."
+            </p>
+            <p class="text-gray-400 leading-loose max-w-xl text-lg font-light">
+                TSN is an intentional shift from product-first thinking to legacy-first thinking. Built on the foundation of 1953, we bridge the gap between historical craftsmanship and avant-garde couture.
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN INTERACTIVE SECTION -->
+    <section id="roadmap" class="py-32 bg-[#0f0f0f] px-8 md:px-24">
+        <!-- Tab Controls -->
+        <div class="flex space-x-12 border-b border-white/10 mb-24">
+            <button onclick="switchTab('roadmap-content')" id="btn-roadmap-content" class="tab-btn active">Strategic Roadmap</button>
+            <button onclick="switchTab('instagram-content')" id="btn-instagram-content" class="tab-btn">Instagram Grid Curation</button>
+        </div>
+
+        <!-- Roadmap Tab -->
+        <div id="roadmap-content" class="tab-content active">
+            <div class="mb-24">
+                <h2 class="text-xs tracking-[0.4em] uppercase text-gray-500 mb-4">12-Month Execution Roadmap</h2>
+                <p class="serif text-4xl">Phased Strategic Growth</p>
+            </div>
+
+            <div class="space-y-32">
+                <!-- Phase 1 -->
+                <div class="flex flex-col md:flex-row gap-12 phase-card">
+                    <div class="md:w-1/4">
+                        <span class="text-6xl serif italic text-gray-800 phase-number transition-colors duration-500">01</span>
+                        <h3 class="text-xl mt-4 tracking-widest uppercase">Foundation & Identity</h3>
+                        <p class="text-xs text-gray-500 mt-2">Months 1–3</p>
+                    </div>
+                    <div class="md:w-3/4 border-l border-white/10 pl-12 space-y-6">
+                        <p class="text-2xl serif italic">Establishing the Luxury DNA.</p>
+                        <ul class="grid md:grid-cols-2 gap-8 text-sm text-gray-400 tracking-wide uppercase">
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Soft Launch & 1st Editorial Shoot
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Engraved Logo integration (Cufflinks/Collars)
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Waitlist & Limited Drop mechanics
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Legacy Blogs: The 1953 Origin Story
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="flex flex-col md:flex-row gap-12 phase-card">
+                    <div class="md:w-1/4">
+                        <span class="text-6xl serif italic text-gray-800 phase-number transition-colors duration-500">02</span>
+                        <h3 class="text-xl mt-4 tracking-widest uppercase">Brand Positioning</h3>
+                        <p class="text-xs text-gray-500 mt-2">Months 4–6</p>
+                    </div>
+                    <div class="md:w-3/4 border-l border-white/10 pl-12 space-y-6">
+                        <p class="text-2xl serif italic">From Product to Storytelling.</p>
+                        <ul class="grid md:grid-cols-2 gap-8 text-sm text-gray-400 tracking-wide uppercase">
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Influencer Tiering: Ranveer Allahbadia Focus
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Brand Architecture: TSN vs Namdhari Fashions
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Direct Search Growth Optimization
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                2nd Shoot: Avant-Garde Focus
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="flex flex-col md:flex-row gap-12 phase-card">
+                    <div class="md:w-1/4">
+                        <span class="text-6xl serif italic text-gray-800 phase-number transition-colors duration-500">03</span>
+                        <h3 class="text-xl mt-4 tracking-widest uppercase">Exclusivity Peak</h3>
+                        <p class="text-xs text-gray-500 mt-2">Months 7–9</p>
+                    </div>
+                    <div class="md:w-3/4 border-l border-white/10 pl-12 space-y-6">
+                        <p class="text-2xl serif italic">The Virtual Atelier & Muse Launch.</p>
+                        <ul class="grid md:grid-cols-2 gap-8 text-sm text-gray-400 tracking-wide uppercase">
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Celebrity Brand Ambassador Reveal
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                TSN Masterpiece: 12 Unique Couture Pieces
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                The Red Carpet: Fashion Show Event
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                HNW Portal: WhatsApp Concierge
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="flex flex-col md:flex-row gap-12 phase-card">
+                    <div class="md:w-1/4">
+                        <span class="text-6xl serif italic text-gray-800 phase-number transition-colors duration-500">04</span>
+                        <h3 class="text-xl mt-4 tracking-widest uppercase">Global Expansion</h3>
+                        <p class="text-xs text-gray-500 mt-2">Months 10–12</p>
+                    </div>
+                    <div class="md:w-3/4 border-l border-white/10 pl-12 space-y-6">
+                        <p class="text-2xl serif italic">The International Groundwork.</p>
+                        <ul class="grid md:grid-cols-2 gap-8 text-sm text-gray-400 tracking-wide uppercase">
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                NRI Hub Targeting: London, Dubai, NYC
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Brand Valuation Audit: Celebrity Premium
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Press Readiness: Vogue/GQ Outreach
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-1.5 h-1.5 bg-[#d4af37] mt-1 rounded-full"></span>
+                                Institutional Stability Refinement
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instagram Grid Tab -->
+        <div id="instagram-content" class="tab-content">
+            <div class="mb-24">
+                <h2 class="text-xs tracking-[0.4em] uppercase text-gray-500 mb-4">Visual Curation Strategy</h2>
+                <p class="serif text-4xl italic">Editorial Curation & Craft</p>
+                <p class="text-sm text-gray-400 mt-4 max-w-2xl tracking-widest uppercase">Following a Rule of Three: The Vibe, The Craft, The Product. High contrast, moody lighting, and zero "ad" language.</p>
+            </div>
+
+            <!-- The Grid -->
+            <div class="grid grid-cols-3 gap-1 md:gap-4 max-w-5xl mx-auto">
+                <!-- Row 1: The Mood (Reference 1) -->
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1594932224828-b4b059b6f6f5?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity">Editorial Muse</div>
+                </div>
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60">Cinematic Arch</div>
+                </div>
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1550995504-2049e6f85f31?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60">The Masterpiece</div>
+                </div>
+
+                <!-- Row 2: The Craft (Reference 2) -->
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1598460350580-e7ae92bc5312?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60">The Cuff Engraving</div>
+                </div>
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1593032465175-481ac7f401a0?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/100 p-4 text-center">
+                        <p class="serif italic text-lg leading-tight">"Heritage is not a past tense."</p>
+                    </div>
+                </div>
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1621335829175-95f437384d7c?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60">The Roll of Fabric</div>
+                </div>
+
+                <!-- Row 3: The Gift & Ceremony (Reference 1) -->
+                <div class="ig-post flex items-center justify-center bg-[#111] p-4 text-center">
+                    <div class="border border-white/10 p-4 w-full h-full flex flex-col justify-center">
+                        <p class="serif italic text-sm mb-2">Holiday '25</p>
+                        <p class="text-[8px] tracking-[0.4em] uppercase">Limited Reserve</p>
+                    </div>
+                </div>
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60">The Silk Finish</div>
+                </div>
+                <div class="ig-post" style="background-image: url('https://images.unsplash.com/photo-1594932224053-271d49265910?q=80&w=800');">
+                    <div class="ig-overlay text-[10px] tracking-widest uppercase bg-black/60">The Artisan Hands</div>
+                </div>
+            </div>
+
+            <div class="mt-24 text-center">
+                <p class="text-xs tracking-[0.5em] text-gray-500 uppercase">A 3x3 Grid Narrative of Authority & Legacy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Architecture -->
+    <section id="architecture" class="py-32 px-8 md:px-24 bg-black">
+        <div class="text-center mb-24">
+            <h2 class="text-xs tracking-[0.4em] uppercase text-gray-500 mb-4">Strategic Architecture</h2>
+            <p class="serif text-4xl">The Dual-Layer Ecosystem</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="border border-white/10 p-12 hover:bg-white/5 transition-all">
+                <h3 class="text-2xl serif italic mb-6">TSN – House of Namdhari</h3>
+                <p class="text-xs tracking-widest text-[#d4af37] mb-8 uppercase font-bold">Authority & Legacy</p>
+                <p class="text-sm text-gray-400 leading-relaxed uppercase tracking-wider">
+                    Focus: High Couture, Heritage storytelling, Bespoke services, Celebrity Red Carpets. <br><br>
+                    Establishes the Truth and Origin.
+                </p>
+            </div>
+            <div class="border border-white/10 p-12 hover:bg-white/5 transition-all">
+                <h3 class="text-2xl serif italic mb-6">Namdhari Fashions</h3>
+                <p class="text-xs tracking-widest text-[#d4af37] mb-8 uppercase font-bold">Fashion & Reach</p>
+                <p class="text-sm text-gray-400 leading-relaxed uppercase tracking-wider">
+                    Focus: Ready-to-wear, Global eCommerce, Performance Marketing, Aspiration conversion. <br><br>
+                    Converts Trust into Transactions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Billboard / Muse Highlight -->
+    <section class="relative h-[80vh] flex items-end p-8 md:p-24 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center grayscale scale-105 hover:scale-100 transition-transform duration-1000" style="background-image: url('https://images.unsplash.com/photo-1550995504-2049e6f85f31?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+        <div class="relative z-10 max-w-2xl">
+            <h2 class="text-xs tracking-[0.5em] uppercase mb-4">The Celebrity Face</h2>
+            <p class="serif text-5xl md:text-7xl mb-8">The Maison Muse</p>
+            <p class="text-gray-300 text-lg italic">"I feel like a protector of heritage when I wear TSN."</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-24 px-8 md:px-24 bg-[#0a0a0a] border-t border-white/10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+            <div class="max-w-md">
+                <p class="text-2xl serif italic mb-4">TSN</p>
+                <p class="text-xs text-gray-500 leading-loose uppercase tracking-widest">
+                    This brand began with hands, not headlines. With patience, not promotion. What is built here must outlive us.
+                </p>
+            </div>
+            <div class="flex flex-col gap-2 text-right">
+                <p class="text-xs tracking-[0.3em] uppercase text-gray-400">Strategy by</p>
+                <p class="text-lg serif italic">Anubhab Sen</p>
+                <p class="text-xs tracking-widest uppercase font-bold text-[#d4af37]">Braddora Studios</p>
+            </div>
+        </div>
+        <div class="mt-24 pt-12 border-t border-white/5 flex justify-between items-center">
+            <p class="text-[10px] tracking-[0.4em] text-gray-600 uppercase">© 2024 The House of Namdhari. All rights reserved.</p>
+            <div class="flex gap-8 text-[10px] tracking-[0.4em] text-gray-500 uppercase">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+                <a href="#" class="hover:text-white transition-colors">Atelier</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            // Remove active classes
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            // Add active class to selected
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active');
+
+            // Reset observers for animations in the new tab
+            initObservers();
+        }
+
+        function initObservers() {
+            const cards = document.querySelectorAll('.phase-card, .ig-post');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000');
+                observer.observe(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initObservers);
+    </script>
+</body>
+</html>
